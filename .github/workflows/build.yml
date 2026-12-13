@@ -23,8 +23,8 @@ jobs:
         with:
           node-version: 20
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
@@ -46,7 +46,6 @@ jobs:
             npm install
             npx cap sync android || true
           fi
-          # если файла всё ещё нет — создаём пустой
           CORDOVA="$ANDROID_DIR/capacitor-cordova-android-plugins"
           mkdir -p "$CORDOVA"
           [ -f "$CORDOVA/cordova.variables.gradle" ] || touch "$CORDOVA/cordova.variables.gradle"
